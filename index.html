@@ -239,6 +239,12 @@ html.retro.era-2013 body{background:#ecf0f1;font:300 16px/1.6 'Segoe UI Light','
 .n404 i{width:.62em;height:.62em;margin:0 .04em;border-radius:50%;background:radial-gradient(circle at 30% 35%,#c9ccd4 0 8%,transparent 9%),radial-gradient(circle at 62% 60%,#c9ccd4 0 12%,transparent 13%),radial-gradient(circle at 45% 75%,#c9ccd4 0 6%,transparent 7%),#e6e8ec;box-shadow:inset -.08em -.05em 0 #b7bac3,0 0 60px rgba(255,255,255,.15);animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-.06em) rotate(8deg)}}
 #e404 p{color:var(--mute);font-size:19px}
+.pages{max-width:1100px;margin:0 auto;padding:40px 24px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pg{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
+.pg h2{font-family:Newsreader,serif;font-weight:400;font-size:34px;margin:0 0 18px}
+.pg dl{margin:0;display:grid;gap:14px}.pg dt{color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.pg dd{margin:2px 0 0;font-size:18px}
+.pg ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}.pg li b{color:var(--blue);margin-right:8px;font-weight:600}.pg small{color:var(--mute)}
+footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav a:hover{color:var(--text)}
 </style>
 </head>
 <body>
@@ -319,7 +325,31 @@ html.retro.era-2013 body{background:#ecf0f1;font:300 16px/1.6 'Segoe UI Light','
 <div class="marquee" aria-hidden="true"><div><span class="serif">Design</span><span class="serif">Games</span><span class="serif">Mods</span><span class="serif">Apps</span><span class="serif">Web</span><span class="serif">Motion</span><span class="serif">Code</span><span class="serif">Experiments</span><span class="serif">Design</span><span class="serif">Games</span><span class="serif">Mods</span><span class="serif">Apps</span><span class="serif">Web</span><span class="serif">Motion</span><span class="serif">Code</span><span class="serif">Experiments</span></div></div>
 
 <div class="wordmark serif reveal">Jacob Painter</div>
-<footer><span>© 2026 Jacob Painter</span></footer>
+<section class="pages">
+ <div class="pg" id="now"><h2>Now</h2><dl>
+  <div><dt>Working on</dt><dd>New projects</dd></div>
+  <div><dt>Working out</dt><dd>Building working power</dd></div>
+  <div><dt>Watching</dt><dd>King of the Hill</dd></div>
+  <div><dt>Thinking about</dt><dd>Not working</dd></div>
+ </dl><small id="nowdate"></small></div>
+ <div class="pg" id="music"><h2>On repeat</h2><div id="spot"></div></div>
+ <div class="pg" id="history"><h2>This day in history</h2><ol id="otd"><li><small>Loading…</small></li></ol></div>
+</section>
+<footer><span>© 2026 Jacob Painter</span><nav><a href="#now">Now</a><a href="#music">Music</a><a href="#history">History</a></nav></footer>
+<script>
+(()=>{
+/* paste a Spotify playlist link here */
+const PLAYLIST='';
+const id=(PLAYLIST.match(/playlist\/(\w+)/)||[])[1],sp=document.getElementById('spot');
+sp.innerHTML=id?'<iframe style="border:0;border-radius:12px" src="https://open.spotify.com/embed/playlist/'+id+'?theme=0" width="100%" height="352" allow="encoding-media; clipboard-write; fullscreen; picture-in-picture" loading="lazy"></iframe>':'<small>Playlist coming soon.</small>';
+document.getElementById('nowdate').textContent='Updated December 2026';
+const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0'),o=document.getElementById('otd');
+fetch('https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/'+mm+'/'+dd).then(r=>r.json()).then(j=>{
+ const ev=j.events.sort(()=>Math.random()-.5).slice(0,5).sort((a,b)=>a.year-b.year);
+ o.innerHTML='';ev.forEach(e=>{const li=document.createElement('li');li.innerHTML='<b></b>';li.firstChild.textContent=e.year;li.append(e.text);o.append(li)});
+}).catch(()=>{o.innerHTML='<li><small>History is offline right now.</small></li>'});
+})();
+</script>
 
 <script>
 window.skyOff=0;
