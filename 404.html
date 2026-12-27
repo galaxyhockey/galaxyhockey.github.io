@@ -609,7 +609,7 @@ window.drawCity=(g,W,H,night,now)=>{if(!C||C.W!==W||C.H!==H)C=build(W,H);const N
 { // night personality
 const root=document.documentElement,h1=document.querySelector('.hero h1'),sub=document.querySelector('.hero-copy p'),bar=document.querySelector('.bar span');
 const DAY=["Hello, I'm Jacob","Builder, tinkerer, always making something.","I build things I'd want to use myself, ship them fast, and keep making them better.","The sky over BLV, live"],
- NIGHT=["Still up? I'm Jacob","The city's asleep. The video store's still lit.","Late nights in Belleville are when the best ideas show up, so I'm probably still building something.","Belleville after dark, live"];
+ NIGHT=["Still up? I'm Jacob","The city's asleep. The video store's still lit.",DAY[2],"Belleville after dark, live"];
 let mode=null;const check=()=>{if(!window.skyNow)return;const n=skyNow().sun.alt<-6;if(n===mode)return;mode=n;root.classList.toggle('night',n);const T=n?NIGHT:DAY;
   h1.innerHTML=T[0].split(' ').map((w,i)=>`<span class="w"><span style="animation-delay:${.1+i*.08}s">${w}</span></span>`).join(' ');sub.textContent=T[1];setStatement(T[2]);bar.textContent=T[3]};
 check();setInterval(check,5000);
