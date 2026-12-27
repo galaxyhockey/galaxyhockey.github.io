@@ -244,6 +244,8 @@ html.retro.era-2013 body{background:#ecf0f1;font:300 16px/1.6 'Segoe UI Light','
 .pg h2{font-family:Newsreader,serif;font-weight:400;font-size:34px;margin:0 0 18px}
 .pg dl{margin:0;display:grid;gap:14px}.pg dt{color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.pg dd{margin:2px 0 0;font-size:18px}
 .pg ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}.pg li b{color:var(--blue);margin-right:8px;font-weight:600}.pg small{color:var(--mute)}
+.trk{display:flex;align-items:center;gap:12px;padding:7px 0;color:inherit;text-decoration:none}.trk b{width:14px;color:var(--mute);font-weight:500}.trk img{width:44px;height:44px;border-radius:8px;object-fit:cover}.trk .nm{flex:1;min-width:0}.trk .nm>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}a.trk:hover .nm span{text-decoration:underline}.trk .ct{white-space:nowrap}
+#spot .lbl{display:block;margin:18px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}#spot .lbl:first-child{margin-top:0}#spot .lbl.on{color:#1db954}#spot .sum{display:block;margin-top:14px}
 footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav a:hover{color:var(--text)}
 </style>
 </head>
@@ -338,10 +340,27 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
 <footer><span>© 2026 Jacob Painter</span><nav><a href="#now">Now</a><a href="#music">Music</a><a href="#history">History</a></nav></footer>
 <script>
 (()=>{
-/* paste a Spotify playlist link here */
-const PLAYLIST='';
-const id=(PLAYLIST.match(/playlist\/(\w+)/)||[])[1],sp=document.getElementById('spot');
-sp.innerHTML=id?'<iframe style="border:0;border-radius:12px" src="https://open.spotify.com/embed/playlist/'+id+'?theme=0" width="100%" height="352" allow="encoding-media; clipboard-write; fullscreen; picture-in-picture" loading="lazy"></iframe>':'<small>Playlist coming soon.</small>';
+// Music, live from stats.fm; falls back to the last good copy this browser saw
+const API='https://api.stats.fm/api/v1/users/galaxyhockey76',sp=document.getElementById('spot');
+const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const get=p=>fetch(API+p).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const by=t=>(t.artists||[]).map(a=>a.name).join(', ');
+const row=(t,lead,note)=>{const id=t.externalIds?.spotify?.[0],a=mk(id?'a':'div','trk');
+ if(id){a.href='https://open.spotify.com/track/'+encodeURIComponent(id);a.target='_blank';a.rel='noopener'}
+ if(lead)a.append(mk('b','',lead));
+ const src=t.albums?.[0]?.image;if(src){const m=mk('img');m.src=src;m.alt='';m.loading='lazy';a.append(m)}
+ const d=mk('div','nm');d.append(mk('span','',t.name),mk('small','',by(t)));a.append(d);if(note)a.append(mk('small','ct',note));return a};
+const show=d=>{sp.replaceChildren();
+ if(d.live||d.last)sp.append(mk('small','lbl'+(d.live?' on':''),d.live?'Playing right now':'Last played'),row(d.live||d.last));
+ if(d.top.length){sp.append(mk('small','lbl','Top 5 this week'));d.top.forEach((x,i)=>sp.append(row(x.track,i+1,x.streams+(x.streams===1?' play':' plays'))))}
+ if(d.count)sp.append(mk('small','sum',d.count.toLocaleString()+' plays, '+Math.round(d.ms/36e5)+' hours of music in the last 7 days'))};
+const music=async()=>{try{
+  const wk=Date.now()-6048e5,[t,s,r,c]=await Promise.all([get('/top/tracks?limit=5&after='+wk),get('/streams/stats?after='+wk),get('/streams/recent?limit=1').catch(()=>({})),get('/streams/current').catch(()=>({}))]);
+  const id=r.items?.[0]?.track,d={top:t.items.slice(0,5),count:s.items.count,ms:s.items.durationMs,last:id,live:c.item?.track};
+  show(d);try{localStorage.setItem('music',JSON.stringify({...d,live:null}))}catch(e){}
+ }catch(e){if(sp.querySelector('.trk'))return;let o;try{o=JSON.parse(localStorage.getItem('music'))}catch(x){}
+  o?show(o):sp.replaceChildren(mk('small','',"Can't reach the music right now."))}};
+music();setInterval(()=>document.hidden||music(),12e4);
 document.getElementById('nowdate').textContent='Updated December 2026';
 const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0'),o=document.getElementById('otd');
 fetch('https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/'+mm+'/'+dd).then(r=>r.json()).then(j=>{
