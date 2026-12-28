@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Write a concept</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' blob:;connect-src https://api.github.com;form-action 'none';base-uri 'none'">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:720px;padding:40px 24px 80px;background:#0b0c10;color:#f2f3f5;font:16px/1.55 Inter,system-ui,sans-serif}
+h1{font:400 40px/1.15 Newsreader,Georgia,serif;margin:18px 0 24px}h2{font:400 26px Newsreader,Georgia,serif;margin:48px 0 8px}a{color:#7fb0ff}
+form{display:grid;gap:18px}label{display:grid;gap:6px;font-weight:600}input,select,textarea{width:100%;padding:12px 14px;border:1px solid #2b3039;border-radius:12px;background:#15181f;color:inherit;font:inherit;font-weight:400}textarea{min-height:220px;resize:vertical}
+input[type=file]{border-style:dashed;padding:26px 14px}button{padding:11px 20px;border:1px solid #2b3039;border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}button.go{background:#2f6fed;border-color:#2f6fed;color:#fff;font-weight:600}button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid #7fb0ff;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}small,.dim{color:#9aa1ad;font-weight:400}#msg{min-height:1.5em}
+#pics button{padding:6px;border-radius:12px;display:grid;gap:4px;justify-items:center;font-size:13px}#pics img{height:90px;max-width:160px;object-fit:contain}#posts button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid #2b3039;border-radius:0;padding:14px 0}ol{padding-left:20px}li{margin:6px 0}
+</style></head><body>
+<a href="/">Back to the site</a><h1 id="head">New concept</h1>
+<form id="key" hidden><p>Only you can publish here. Connect this browser to GitHub once:</p>
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Concepts&description=Post+concepts+to+my+website&contents=write" target="_blank" rel="noopener">Create a GitHub key</a>.</li><li>Under Repository access, pick <b>Only select repositories</b>, then galaxyhockey.github.io.</li><li>Under Permissions, make sure <b>Contents</b> is set to Read and write.</li><li>Generate it, copy it, and paste it here.</li></ol>
+<label>GitHub key<input type="password" name="k" autocomplete="off" required></label><small>It's saved in this browser only. Don't do this on a shared computer.</small><div><button class="go">Connect</button></div></form>
+<form id="post" hidden><label>Title<input name="title" maxlength="120" required></label>
+<label>Type<select name="kind"><option>App</option><option>Desktop</option><option>Website</option><option>Other</option></select></label>
+<label>Write-up<textarea name="text"></textarea><small>Leave a blank line between paragraphs.</small></label>
+<label>Pictures and videos<input type="file" name="files" multiple accept="image/*,video/mp4,video/webm"></label>
+<div id="pics" class="row"></div>
+<div class="row"><button class="go" id="pub">Publish</button><button type="button" id="del" hidden>Delete post</button><button type="button" id="new" hidden>Cancel editing</button></div></form>
+<p id="msg" role="status"></p>
+<section id="mine" hidden><h2>Your posts</h2><div id="posts"></div><p><button type="button" id="out">Disconnect this browser</button></p></section>
+<script>
+const $=i=>document.getElementById(i),R='https://api.github.com/repos/galaxyhockey/galaxyhockey.github.io/',KEY='ghkey',MAX=25e6,LIST='concepts/posts.json';
+let posts=[],media=[],edit=null,busy=false;
+const say=t=>$('msg').textContent=t,key=()=>localStorage.getItem(KEY);
+const gh=async(p,body,method)=>{const r=await fetch(R+p,{method:method||(body?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+key(),Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+ if(!r.ok){const e=Error(r.status===401?'GitHub rejected the key. It may have expired.':r.status===403||r.status===404&&body?"This key can't change the site. Check that Contents is set to Read and write.":r.status===422||r.status===409?'The site changed while saving. Try again.':'GitHub error '+r.status+'. Try again.');e.status=r.status;throw e}return r.json()};
+const b64=async b=>{const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const load=async ref=>{try{const f=await gh('contents/'+LIST+'?ref='+ref);return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}catch(e){if(e.status===404)return[];throw e}};
+// One commit holds the post, its new files and any deletions, so a failure leaves the site untouched
+const save=async(change,note)=>{const head=(await gh('git/ref/heads/main')).object.sha,base=(await gh('git/commits/'+head)).tree.sha,cur=await load(head),{next,add=[],drop=[]}=change(cur),tree=[];
+ for(const f of add)tree.push({path:'concepts/'+f.name,mode:'100644',type:'blob',sha:(await gh('git/blobs',{content:await b64(f.blob),encoding:'base64'})).sha});
+ for(const n of drop)tree.push({path:'concepts/'+n,mode:'100644',type:'blob',sha:null});
+ tree.push({path:LIST,mode:'100644',type:'blob',content:JSON.stringify(next,null,1)});
+ const t=await gh('git/trees',{base_tree:base,tree}),c=await gh('git/commits',{message:note,tree:t.sha,parents:[head]});
+ await gh('git/refs/heads/main',{sha:c.sha},'PATCH');posts=next};
+// Pictures are redrawn: smaller files, and hidden photo data such as location is dropped
+const prep=async f=>{if(/^video\/(mp4|webm)$/.test(f.type)||f.type==='image/gif'){if(f.size>MAX)throw Error(f.name+' is over 25 MB.');return{blob:f,ext:f.type.split('/')[1]}}
+ let b;try{b=await createImageBitmap(f)}catch(e){throw Error(f.name+" isn't a picture this browser can read.")}
+ const k=Math.min(1,2000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ const o=await new Promise(r=>c.toBlob(r,'image/webp',.88));return{blob:o,ext:o.type.split('/')[1]}};
+const pics=()=>$('pics').replaceChildren(...media.map(m=>{const b=document.createElement('button');b.type='button';
+ if(/\.(mp4|webm)$/.test(m.name))b.append('Video');else{const i=document.createElement('img');i.src=m.blob?m.url||=URL.createObjectURL(m.blob):'/concepts/'+m.name;i.alt='';b.append(i)}
+ b.append('Remove');b.onclick=()=>{media=media.filter(x=>x!==m);pics()};return b}));
+const start=p=>{edit=p||null;const f=$('post');f.reset();media=(p?.media||[]).map(name=>({name}));if(p){f.title.value=p.title;f.kind.value=p.kind;f.text.value=p.text}
+ $('head').textContent=p?'Edit concept':'New concept';$('pub').textContent=p?'Save changes':'Publish';$('del').hidden=$('new').hidden=!p;pics()};
+const list=()=>{$('posts').replaceChildren(...posts.map(p=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';s.textContent='Edit';b.append(p.title,s);b.onclick=()=>{if(busy)return;start(p);say('');scrollTo(0,0)};return b}));if(!posts.length)$('posts').textContent='Nothing yet.'};
+const work=async(t,fn)=>{if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);say(t);try{await fn()}catch(e){say(e.message==='Failed to fetch'?"Can't reach GitHub. Check your connection.":e.message)}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}};
+const enter=()=>{const k=!!key();$('key').hidden=k;$('post').hidden=$('mine').hidden=!k;if(k)work('Loading your posts...',async()=>{try{posts=await load('main')}catch(e){if(e.status===401){localStorage.removeItem(KEY);$('key').hidden=false;$('post').hidden=$('mine').hidden=true}throw e}start();list();say('')})};
+$('key').onsubmit=e=>{e.preventDefault();localStorage.setItem(KEY,e.target.k.value.trim());e.target.reset();enter()};
+$('post').files.onchange=e=>{const fs=[...e.target.files];e.target.value='';work('Getting files ready...',async()=>{for(const f of fs){const{blob,ext}=await prep(f);media.push({name:crypto.randomUUID().slice(0,13)+'.'+ext,blob});pics()}say('')})};
+$('post').onsubmit=e=>{e.preventDefault();const f=e.target,title=f.title.value.trim();if(!title)return say('Give it a title.');
+ work('Publishing...',async()=>{const p={id:edit?.id||crypto.randomUUID(),date:edit?.date||new Date().toISOString(),title,kind:f.kind.value,text:f.text.value.replace(/\r/g,'').trim(),media:media.map(m=>m.name)};
+ await save(cur=>{const was=cur.find(x=>x.id===p.id);return{next:was?cur.map(x=>x.id===p.id?p:x):[p,...cur],add:media.filter(m=>m.blob),drop:(was?.media||[]).filter(n=>!p.media.includes(n))}},(edit?'Edit':'Add')+' concept: '+title);
+ start();list();say("Saved. It'll be on the site in a minute or two.")})};
+$('del').onclick=()=>{const p=edit;if(!confirm('Delete "'+p.title+'"?'))return;work('Deleting...',async()=>{await save(cur=>({next:cur.filter(x=>x.id!==p.id),drop:cur.find(x=>x.id===p.id)?.media||[]}),'Delete concept: '+p.title);start();list();say("Deleted. It'll leave the site in a minute or two.")})};
+$('new').onclick=()=>{start();say('')};
+$('out').onclick=()=>{localStorage.removeItem(KEY);start();say('');enter()};
+enter();
+</script></body></html>
