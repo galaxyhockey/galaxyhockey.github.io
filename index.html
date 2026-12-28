@@ -146,8 +146,6 @@ html.retro .shell,html.retro .statement,html.retro .marquee,html.retro .wordmark
 .r-page{width:min(770px,100%);margin:0 auto;background:#fff;border:1px solid #7f8fa3}
 .r-page a{color:#003399}.r-page a:hover{color:#cc6600}
 .r-util{background:#eef2f6;border-bottom:1px solid #c5ced8;padding:4px 8px;text-align:right;font-size:10px;display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}
-.r-util input{font:11px Verdana,sans-serif;border:1px solid #7f9db9;padding:1px 3px;width:110px}
-.r-util button{font:bold 10px Tahoma,sans-serif;border:1px solid #003366;color:#fff;background:linear-gradient(#5b8ec9,#1d4f91);padding:1px 6px;cursor:pointer}
 .r-head{height:96px;padding:18px 22px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(#1f5aa6,#0b2f66)}
 .r-head::after{content:"";position:absolute;right:-80px;top:-60px;width:420px;height:200px;border-radius:50%;border:18px solid rgba(255,255,255,.12);border-left-color:transparent;border-bottom-color:transparent}
 .r-logo{font:bold italic 30px 'Trebuchet MS',Tahoma,sans-serif;letter-spacing:-1px;text-shadow:1px 2px 0 #062048}
@@ -181,6 +179,23 @@ html.retro .shell,html.retro .statement,html.retro .marquee,html.retro .wordmark
   background:linear-gradient(#8ab8ee 0,#3d7fd1 50%,#1f62b8 51%,#4a8de0 100%);text-shadow:0 -1px 0 #0b3a77}
 .r-foot{background:#e3e8ee;border-top:1px solid #9fb0c4;padding:8px;text-align:center;font-size:10px;color:#555}
 @media(max-width:560px){.r-body{grid-template-columns:1fr}.r-side{border:0;border-bottom:1px solid #c5ced8}}
+
+/* 2004: the live sections sit inside the page, in its own style */
+.r-page{--bg:#f4f6f8;--line:#c5ced8;--mute:#666;--text:#222;--panel:#fff;--blue:#1d4f91}
+html:not(:has(#concepts:not([hidden]))) [data-for=concepts],html:not(:has(#friends:not([hidden]))) [data-for=friends]{display:none}
+#retro .pages,#retro #concepts,#retro #fform{max-width:none;margin:0;padding:0;display:block;text-align:left}#retro #concepts[hidden],#retro #fform[hidden]{display:none}
+#retro .pg{background:none;border:0;border-radius:0;padding:0;box-shadow:none}#retro :is(#now,#history,#concepts,#friends){scroll-margin-top:8px}
+#retro .r-main :is(.pg,#concepts,#fform)>h2{font:bold 14px 'Trebuchet MS',sans-serif;color:#cc6600;letter-spacing:0;margin:16px 0 6px}
+#retro #now{background:#fff;border:1px solid #9fb0c4;margin-bottom:10px}#retro #now h2{font:bold 11px Tahoma,sans-serif;letter-spacing:0;color:#fff;background:linear-gradient(#5b8ec9,#2a5c9c);padding:3px 7px;margin:0}
+#retro #now dl{display:block;margin:0}#retro #now dl div{padding:4px 7px;margin:0;border-bottom:1px dotted #d5dde6}#retro #now :is(dt,dd){font:11px/1.45 Verdana,sans-serif;letter-spacing:0;text-transform:none;margin:0;color:#222}#retro #now dt{font-weight:bold;color:#0b2f66}#retro #now>small{display:block;padding:4px 7px;font-size:9px;margin:0}
+#retro #otd{list-style:none;margin:0;padding:0;display:block}#retro #otd li{font:11px/1.5 Verdana,sans-serif;padding:3px 0;margin:0;border-bottom:1px dotted #d5dde6;color:#222}#retro #otd b{color:#0b2f66}
+#retro #concepts details{border:1px solid #9fb0c4;margin-bottom:8px}#retro #concepts summary{display:block;padding:4px 7px;background:#eef2f6}#retro #concepts summary small{float:right;font-size:10px}#retro #concepts h3{font:bold 11px/1.5 Tahoma,sans-serif;color:#039;letter-spacing:0;text-decoration:underline}#retro #concepts summary:hover h3{color:#cc6600}
+#retro #concepts p{font:11px/1.5 Verdana,sans-serif;margin:8px 8px 0}#retro #concepts figure{margin:8px}#retro #concepts :is(img,video){border-radius:0;border:1px solid #7f8fa3}
+#retro #fform div{gap:4px;margin:6px 0}#retro #fform input{flex:0 1 170px;font:11px Verdana,sans-serif;border:1px solid #7f9db9;border-radius:0;padding:2px 4px;background:#fff;color:#222}#retro #fform button{font:bold 11px Tahoma,sans-serif;border:1px solid #036;border-radius:0;background:linear-gradient(#5b8ec9,#1d4f91);padding:2px 10px}#retro #fform p{margin:0}
+#retro #fbox :is(h2,h3,h4){font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:14px;letter-spacing:0;color:#0b2f66}#retro #fbox *{border-radius:0}#retro #fbox .lbl{font:bold 11px Tahoma,sans-serif;letter-spacing:0;text-transform:none}#retro #fbox :is(.src,.gm i,.sum){font-size:10px}
+@media(max-width:560px){#retro :is(.r-nav a,.r-util a){padding-top:8px;padding-bottom:8px}#retro #concepts summary{padding:9px 7px}#retro #concepts summary small{float:none;display:block}#retro #fform input{font-size:16px}}
+/* the other eras are period pieces: no modern sections underneath */
+html:is(.era-1996,.era-2008,.era-2013) body>:is(.pages,#concepts,#friends){display:none}
 
 /* ---- shared era switch ---- */
 html.retro.era-1996 body,html.retro.era-2008 body,html.retro.era-2013 body{font:16px/1.5 Arial,sans-serif;color:#222}
@@ -258,13 +273,13 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
 
 <div id="retro" hidden>
  <div class="r-page">
-  <div class="r-util"><a href="#" data-modern>« Return to 2026 site</a> | <a href="#">Site Map</a> | <a href="#">Contact Us</a> <span class="r-search"><input aria-label="Search" placeholder="Search..."><button type="button">Go</button></span></div>
+  <div class="r-util"><a href="#" data-modern>« Return to 2026 site</a></div>
   <div class="r-head"><div class="r-logo">Jacob Painter<span>.com</span></div><div class="r-tag">Building Tomorrow's Ideas, Today.&trade;</div></div>
-  <div class="r-nav"><a class="on" href="#">Home</a><a href="#">About Us</a><a href="#">Products &amp; Services</a><a href="#">Weather Center</a><a href="#">Careers</a><a href="#">Contact</a></div>
+  <div class="r-nav"><a class="on" href="#">Home</a><a href="#rsky">Weather Center</a><a href="#history">History</a><a href="#friends" data-for="friends">Members Only</a><a href="#concepts" data-for="concepts">Concepts</a></div>
   <div class="r-crumb">You are here: <a href="#">Home</a> &gt; Welcome</div>
   <div class="r-body">
    <div class="r-side">
-    <div class="r-box"><h4>Quick Links</h4><a href="#">» Company Overview</a><a href="#">» Belleville Weather</a><a href="#">» Press Releases</a><a href="#">» Frequently Asked Questions</a></div>
+    <div id="rnow"></div>
     <div class="r-box"><h4>Did You Know?</h4><p>This site's live sky began as a Scratch project in the 8th grade.</p></div>
     <div class="r-best">Best viewed in 1024&times;768<br>with JavaScript enabled</div>
    </div>
@@ -273,11 +288,12 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
     <p>Thank you for visiting. Jacob Painter is a builder and tinkerer based in <b>Belleville, Illinois</b>, always making something. Please take a moment to explore our site.</p>
     <div class="r-wx"><div class="r-wx-h">Belleville Weather Center <span>LIVE</span></div><div class="r-wx-sky" id="rsky" data-sky></div><div class="r-wx-f" id="rinfo">Loading conditions...</div></div>
     <h2>Latest News</h2>
-    <ul class="r-news"><li><b>12/11/2026</b> JacobPainter.com launches all-new website!</li><li><b>12/11/2026</b> Live Belleville sky and weather now online.</li><li><b>12/11/2026</b> Terminal access now available to all visitors. <a href="#" data-term>Learn More »</a></li></ul>
+    <ul class="r-news" id="rnews"><li><b>12/11/2026</b> JacobPainter.com launches all-new website!</li><li><b>12/11/2026</b> Live Belleville sky and weather now online.</li><li><b>12/11/2026</b> Terminal access now available to all visitors. <a href="#" data-term>Learn More »</a></li></ul>
+    <div id="rslot"></div>
     <p class="r-glossy"><a href="#" data-modern>Enter the 2026 Site &raquo;</a></p>
    </div>
   </div>
-  <div class="r-foot">&copy; 2004&ndash;2026 Jacob Painter. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a><br>Last updated: <span id="rdate"></span></div>
+  <div class="r-foot">&copy; 2004&ndash;2026 Jacob Painter. All Rights Reserved.<br>Last updated: <span id="rdate"></span></div>
  </div>
 </div>
 <div id="e1996" class="era" hidden><center>
@@ -338,34 +354,39 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
  </dl><small id="nowdate"></small></div>
  <div class="pg" id="history"><h2>This day in history</h2><ol id="otd"><li><small>Loading…</small></li></ol></div>
 </section>
-<section id="concepts" hidden><h2>Concepts</h2></section>
 <section id="friends" hidden><form id="fform"><h2>Friends only</h2><p>Ask Jacob for the password.</p><input type="text" name="user" autocomplete="username" value="friend" hidden><div><input type="password" name="pw" autocomplete="current-password" aria-label="Friends password" placeholder="Password" required><button>Unlock</button></div><small id="ferr" role="status"></small></form><div id="fbox" class="pages"></div></section>
-<footer><span>© 2026 Jacob Painter</span><nav><a href="#now">Now</a><a href="#history">History</a><a href="#concepts" id="cclink" hidden>Concepts</a><a href="#friends" id="frlink" hidden>Friends</a></nav></footer>
+<section id="concepts" hidden><h2>Concepts</h2></section>
+<footer><span>© 2026 Jacob Painter</span><nav><a href="#now">Now</a><a href="#history">History</a><a href="#friends" id="frlink" hidden>Friends</a><a href="#concepts" id="cclink" hidden>Concepts</a></nav></footer>
 <script>
 (()=>{
 const jump=()=>{const h=location.hash;if(/^#(now|history|concepts|friends)$/.test(h)){const x=document.querySelector(h);if(!x.hidden)x.scrollIntoView()}};
 addEventListener('load',()=>setTimeout(jump,300));try{localStorage.removeItem('music')}catch(e){}
-// Concepts: a small blog, written from /write/
-fetch('/concepts/posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(P=>{
- if(!P.length)return;const box=document.getElementById('concepts'),el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};
- P.forEach((p,i)=>{const d=el('details'),s=el('summary');d.open=!i;
+// Concepts: a small blog for friends. Pictures are encrypted too and only fetched when a post is opened
+const drawConcepts=P=>{const box=document.getElementById('concepts'),el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};if(!P.length)return;
+ P.forEach((p,i)=>{const d=el('details'),s=el('summary');
   s.append(el('small',p.kind+', '+new Date(p.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})),el('h3',p.title));d.append(s);
   p.text.split(/\n{2,}/).filter(x=>x.trim()).forEach(x=>d.append(el('p',x)));
-  p.media.forEach((f,j)=>{const g=el('figure'),v=/\.(mp4|webm)$/.test(f),m=el(v?'video':'img');if(v){m.controls=m.playsInline=true;m.preload='metadata'}else{m.loading='lazy';m.alt=p.title+', picture '+(j+1)}m.src='/concepts/'+encodeURIComponent(f);g.append(m);d.append(g)});
-  box.append(d)});
- box.hidden=false;document.getElementById('cclink').hidden=false;if(location.hash==='#concepts')jump()}).catch(()=>{});
+  const figs=p.media.map(()=>{const g=el('figure');d.append(g);return g});let got;
+  d.ontoggle=()=>{if(!d.open||got)return;got=true;p.media.forEach(async(f,j)=>{const g=figs[j];g.textContent='Loading…';try{
+    const r=await fetch('/locked/'+f.f);if(!r.ok)throw 0;const k=await crypto.subtle.importKey('raw',un(f.k),'AES-GCM',false,['decrypt']);
+    const u=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:un(f.iv)},k,await r.arrayBuffer())],{type:f.t})),v=f.t.startsWith('video'),m=el(v?'video':'img');
+    if(v)m.controls=m.playsInline=true;else m.alt=p.title+', picture '+(j+1);m.src=u;g.replaceChildren(m)}catch(e){g.textContent="Can't load this one right now."}})};
+  d.open=!i;box.append(d)});
+ document.getElementById('rnews').prepend(...P.slice(0,3).map(p=>{const l=el('li'),a=el('a',p.title);a.href='#concepts';l.append(el('b',new Date(p.date).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})),' New concept: ',a);return l}));
+ box.hidden=false;document.getElementById('cclink').hidden=false};
 // Friends: everything in friends.json is encrypted; the password unlocks the key that opens it
 const fr=document.getElementById('friends'),fm=document.getElementById('fform'),fe=document.getElementById('ferr'),un=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 fetch('/friends.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(F=>{
  fr.hidden=false;document.getElementById('frlink').hidden=false;if(location.hash==='#friends')jump();
- fm.onsubmit=async e=>{e.preventDefault();const b=fm.querySelector('button');b.disabled=true;fe.textContent='Unlocking…';let page;
+ fm.onsubmit=async e=>{e.preventDefault();const b=fm.querySelector('button');b.disabled=true;fe.textContent='Unlocking…';let page,open;
   try{const S=crypto.subtle,A='AES-GCM',base=await S.importKey('raw',new TextEncoder().encode(fm.pw.value),'PBKDF2',false,['deriveKey']);
    const kek=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(F.salt),iterations:F.iter},base,{name:A,length:256},false,['decrypt']);
    const pk=await S.importKey('pkcs8',await S.decrypt({name:A,iv:un(F.kiv)},kek,un(F.priv)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
-   const ck=await S.importKey('raw',await S.decrypt('RSA-OAEP',pk,un(F.wrap)),A,false,['decrypt']);
-   page=JSON.parse(new TextDecoder().decode(await S.decrypt({name:A,iv:un(F.iv)},ck,un(F.data))));
+   open=async X=>{const ck=await S.importKey('raw',await S.decrypt('RSA-OAEP',pk,un(X.wrap)),A,false,['decrypt']);return JSON.parse(new TextDecoder().decode(await S.decrypt({name:A,iv:un(X.iv)},ck,un(X.data))))};
+   page=await open(F);
   }catch(x){fe.textContent="That's not it. Ask Jacob.";b.disabled=false;fm.pw.select();return}
-  fm.reset();const box=document.getElementById('fbox');box.innerHTML=page.html;const sc=document.createElement('script');sc.textContent=page.js;box.append(sc);fm.hidden=true};
+  fm.reset();const box=document.getElementById('fbox');box.innerHTML=page.html;const sc=document.createElement('script');sc.textContent=page.js;box.append(sc);fm.hidden=true;
+  fetch('/concepts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(open).then(drawConcepts).catch(()=>{})};
 }).catch(()=>{});
 document.getElementById('nowdate').textContent='Updated December 2026';
 const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0'),o=document.getElementById('otd');
@@ -491,7 +512,6 @@ const cmds={
   whoami:()=>'guest. Welcome.',
   echo:a=>a,
   exit:()=>{close();return ''},
-  upload:()=>{location.href='/write/';return 'Opening the editor...'},
   friends:()=>{const f=document.getElementById('friends');if(f.hidden)return 'Nothing here yet.';close();f.scrollIntoView();f.querySelector('input[type=password]').focus({preventScroll:true});return ''},
   sudo:()=>'Nice try.',
   scratch:()=>'Where it all started. 🐱 → 🌙',
@@ -574,7 +594,9 @@ window.drawWx=(g,W,H,night,now,sp,salt)=>{const w=window.wx;if(!w)return;const d
 const root=document.documentElement,sky=document.getElementById('sky'),home=sky.parentElement,rsky=document.getElementById('rsky');
 document.getElementById('rdate').textContent=new Date().toLocaleDateString('en-US');
 const ri=document.getElementById('rinfo'),si=document.getElementById('skyinfo');setInterval(()=>{if(root.classList.contains('retro'))ri.textContent=si.textContent},1000);
-window.setRetro=on=>{root.classList.toggle('retro',on);document.getElementById('retro').hidden=!on;(on?rsky:home).append(sky);try{localStorage.retro=on?'1':''}catch(e){}if(on)scrollTo(0,0)};
+const pgs=document.querySelector('.pages'),secs=['friends','concepts'].map(i=>document.getElementById(i)),nowBox=document.getElementById('now');
+window.place=on=>{if(on){document.getElementById('rnow').append(nowBox);document.getElementById('rslot').append(pgs,...secs)}else{pgs.prepend(nowBox);document.querySelector('body>footer').before(pgs,...secs)}};
+window.setRetro=on=>{place(on);root.classList.toggle('retro',on);document.getElementById('retro').hidden=!on;(on?rsky:home).append(sky);try{localStorage.retro=on?'1':''}catch(e){}if(on)scrollTo(0,0)};
 document.getElementById('retroBtn').onclick=()=>setRetro(true);
 document.querySelectorAll('[data-modern]').forEach(a=>a.onclick=e=>{e.preventDefault();setRetro(false)});
 document.querySelectorAll('#retro a[href="#"]:not([data-modern])').forEach(a=>a.onclick=e=>e.preventDefault());
@@ -595,7 +617,7 @@ const SND={ // original sounds, synthesized
  2013:()=>{tone(1400,0,.05,'sine',.08);tone(1900,.08,.06,'sine',.06)},
  2026:()=>noise(0,.7,300,1.5,.12,4000)};
 window.setEra=e=>{e=String(e).trim();if(e==='now'||e==='modern')e='2026';if(e!=='2026'&&!box[e])return `No such era: ${e}. Try: era list`;
-  root.classList.remove('retro','era-1996','era-2004','era-2008','era-2013');Object.values(box).forEach(id=>document.getElementById(id).hidden=true);
+  place(e==='2004');root.classList.remove('retro','era-1996','era-2004','era-2008','era-2013');Object.values(box).forEach(id=>document.getElementById(id).hidden=true);
   if(e!=='2026'){root.classList.add('retro','era-'+e);const el=document.getElementById(box[e]);el.hidden=false;el.querySelector('[data-sky]').append(sky)}else home.append(sky);
   window.skyRes=e==='1996'?.14:1;skyResize();try{localStorage.retro=e==='2004'?'1':''}catch(x){}try{SND[e]()}catch(x){}scrollTo(0,0);
   return {1996:'Dialing up... Welcome to 1996.',2004:'Welcome to 2004.',2008:'Welcome to Web 2.0. (beta)',2013:'Welcome to 2013. Everything is flat now.',2026:'Welcome back to 2026.'}[e]};
