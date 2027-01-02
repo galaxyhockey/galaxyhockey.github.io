@@ -50,7 +50,7 @@ section.block{max-width:1240px;margin:0 auto;padding:60px 24px 140px}
 .split h2{margin:0}
 .split p{color:var(--mute);font-size:19px;margin-bottom:28px}
 
-.wordmark{text-align:center;font-size:clamp(80px,17vw,250px);padding:160px 0 60px;white-space:nowrap}
+.wordmark{text-align:center;font-size:min(17vw,250px);padding:160px 0 60px;white-space:nowrap}
 footer{display:flex;justify-content:space-between;max-width:1240px;margin:0 auto;padding:0 24px 60px;color:var(--mute);justify-content:center;font-size:14px}
 footer nav{gap:24px}
 
@@ -182,20 +182,20 @@ html.retro .shell,html.retro .statement,html.retro .marquee,html.retro .wordmark
 
 /* 2004: the live sections sit inside the page, in its own style */
 .r-page{--bg:#f4f6f8;--line:#c5ced8;--mute:#666;--text:#222;--panel:#fff;--blue:#1d4f91}
-html:not(:has(#concepts:not([hidden]))) [data-for=concepts],html:not(:has(#friends:not([hidden]))) [data-for=friends]{display:none}
-#retro .pages,#retro #concepts,#retro #fform{max-width:none;margin:0;padding:0;display:block;text-align:left}#retro #concepts[hidden],#retro #fform[hidden]{display:none}
-#retro .pg{background:none;border:0;border-radius:0;padding:0;box-shadow:none}#retro :is(#now,#history,#concepts,#friends){scroll-margin-top:8px}
-#retro .r-main :is(.pg,#concepts,#fform)>h2{font:bold 14px 'Trebuchet MS',sans-serif;color:#cc6600;letter-spacing:0;margin:16px 0 6px}
+html:not(:has(#projects)) [data-for=projects],html:not(:has(#friends:not([hidden]))) [data-for=friends]{display:none}
+#retro .pages,#retro #fform{max-width:none;margin:0;padding:0;display:block;text-align:left}#retro #fform[hidden]{display:none}
+#retro .pg{background:none;border:0;border-radius:0;padding:0;box-shadow:none}#retro :is(#now,#history,#projects,#friends){scroll-margin-top:8px}
+#retro .r-main :is(.pg,#fform)>h2{font:bold 14px 'Trebuchet MS',sans-serif;color:#cc6600;letter-spacing:0;margin:16px 0 6px}
 #retro #now{background:#fff;border:1px solid #9fb0c4;margin-bottom:10px}#retro #now h2{font:bold 11px Tahoma,sans-serif;letter-spacing:0;color:#fff;background:linear-gradient(#5b8ec9,#2a5c9c);padding:3px 7px;margin:0}
 #retro #now dl{display:block;margin:0}#retro #now dl div{padding:4px 7px;margin:0;border-bottom:1px dotted #d5dde6}#retro #now :is(dt,dd){font:11px/1.45 Verdana,sans-serif;letter-spacing:0;text-transform:none;margin:0;color:#222}#retro #now dt{font-weight:bold;color:#0b2f66}#retro #now>small{display:block;padding:4px 7px;font-size:9px;margin:0}
 #retro #otd{list-style:none;margin:0;padding:0;display:block}#retro #otd li{font:11px/1.5 Verdana,sans-serif;padding:3px 0;margin:0;border-bottom:1px dotted #d5dde6;color:#222}#retro #otd b{color:#0b2f66}
-#retro #concepts details{border:1px solid #9fb0c4;margin-bottom:8px}#retro #concepts summary{display:block;padding:4px 7px;background:#eef2f6}#retro #concepts summary small{float:right;font-size:10px}#retro #concepts h3{font:bold 11px/1.5 Tahoma,sans-serif;color:#039;letter-spacing:0;text-decoration:underline}#retro #concepts summary:hover h3{color:#cc6600}
-#retro #concepts p{font:11px/1.5 Verdana,sans-serif;margin:8px 8px 0}#retro #concepts figure{margin:8px}#retro #concepts :is(img,video){border-radius:0;border:1px solid #7f8fa3}
+#retro #fbox .posts details{border:1px solid #9fb0c4;margin-bottom:8px}#retro #fbox .posts summary{display:block;padding:4px 7px;background:#eef2f6}#retro #fbox .posts summary small{float:right;font-size:10px}#retro #fbox .posts h4{font:bold 11px/1.5 Tahoma,sans-serif;color:#039;letter-spacing:0;text-decoration:underline}#retro #fbox .posts summary:hover h4{color:#cc6600}
+#retro #fbox .posts p{font:11px/1.5 Verdana,sans-serif;margin:8px}#retro #fbox .posts figure{margin:8px}#retro #fbox .posts :is(img,video){border-radius:0;border:1px solid #7f8fa3}
 #retro #fform div{gap:4px;margin:6px 0}#retro #fform input{flex:0 1 170px;font:11px Verdana,sans-serif;border:1px solid #7f9db9;border-radius:0;padding:2px 4px;background:#fff;color:#222}#retro #fform button{font:bold 11px Tahoma,sans-serif;border:1px solid #036;border-radius:0;background:linear-gradient(#5b8ec9,#1d4f91);padding:2px 10px}#retro #fform p{margin:0}
 #retro #fbox :is(h2,h3,h4){font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:14px;letter-spacing:0;color:#0b2f66}#retro #fbox *{border-radius:0}#retro #fbox .lbl{font:bold 11px Tahoma,sans-serif;letter-spacing:0;text-transform:none}#retro #fbox :is(.src,.gm i,.sum){font-size:10px}
-@media(max-width:560px){#retro :is(.r-nav a,.r-util a){padding-top:8px;padding-bottom:8px}#retro #concepts summary{padding:9px 7px}#retro #concepts summary small{float:none;display:block}#retro #fform input{font-size:16px}}
+@media(max-width:560px){#retro :is(.r-nav a,.r-util a){padding-top:8px;padding-bottom:8px}#retro #fbox .posts summary{padding:9px 7px}#retro #fbox .posts summary small{float:none;display:block}#retro #fform input{font-size:16px}}
 /* the other eras are period pieces: no modern sections underneath */
-html:is(.era-1996,.era-2008,.era-2013) body>:is(.pages,#concepts,#friends){display:none}
+html:is(.era-1996,.era-2008,.era-2013) body>:is(.pages,#friends){display:none}
 
 /* ---- shared era switch ---- */
 html.retro.era-1996 body,html.retro.era-2008 body,html.retro.era-2013 body{font:16px/1.5 Arial,sans-serif;color:#222}
@@ -259,9 +259,9 @@ html.retro.era-2013 body{background:#ecf0f1;font:300 16px/1.6 'Segoe UI Light','
 .pg h2{font-family:Newsreader,serif;font-weight:400;font-size:34px;margin:0 0 18px}
 .pg dl{margin:0;display:grid;gap:14px}.pg dt{color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.pg dd{margin:2px 0 0;font-size:18px}
 .pg ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}.pg li b{color:var(--blue);margin-right:8px;font-weight:600}.pg small{color:var(--mute)}
-#concepts{max-width:820px;margin:0 auto;padding:40px 24px}#concepts[hidden]{display:none}#concepts h2{font-family:Newsreader,serif;font-weight:400;font-size:34px;margin:0 0 12px}
-#concepts details{border-top:1px solid var(--line)}#concepts summary{display:grid;gap:4px;padding:22px 0;cursor:pointer;list-style:none}#concepts summary::-webkit-details-marker{display:none}#concepts summary small{color:var(--mute)}#concepts h3{font-family:Newsreader,serif;font-weight:400;font-size:28px;line-height:1.2;margin:0;overflow-wrap:anywhere}#concepts summary:hover h3{color:var(--blue)}
-#concepts p{margin:0 0 16px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}#concepts figure{margin:0 0 20px}#concepts :is(img,video){display:block;max-width:100%;max-height:80vh;margin:0 auto;border-radius:14px}
+.posts details>:is(p,figure){max-width:820px}
+.posts details:first-child{border-top:0}.posts details:first-child summary{padding-top:4px}.posts details+details{border-top:1px solid var(--line)}.posts summary{display:grid;gap:4px;padding:22px 0;cursor:pointer;list-style:none}.posts summary::-webkit-details-marker{display:none}.posts summary small{color:var(--mute)}.posts summary h4{font-family:Newsreader,serif;font-weight:400;font-size:28px;line-height:1.2;margin:0;overflow-wrap:anywhere}.posts summary:hover h4{color:var(--blue)}
+.posts details p{margin:0 0 16px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}.posts figure{margin:0 0 20px}.posts :is(img,video){display:block;max-width:100%;max-height:80vh;margin:0;border-radius:14px}
 #fform{max-width:460px;margin:20px auto 60px;padding:0 24px;text-align:center}#fform h2{font-family:Newsreader,serif;font-weight:400;font-size:34px;margin:0 0 6px}#fform p,#fform small{color:var(--mute)}#fform div{display:flex;gap:10px;margin:20px 0 10px}#fform input{flex:1;min-width:0;padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:16px}#fform button{padding:12px 22px;border:0;border-radius:99px;background:var(--blue);color:#fff;font:inherit;font-weight:600}#fform button:disabled{opacity:.6}#friends[hidden],#fform[hidden]{display:none}#fbox:empty{display:none}
 footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav a:hover{color:var(--text)}
 </style>
@@ -275,7 +275,7 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
  <div class="r-page">
   <div class="r-util"><a href="#" data-modern>« Return to 2026 site</a></div>
   <div class="r-head"><div class="r-logo">Jacob Painter<span>.com</span></div><div class="r-tag">Building Tomorrow's Ideas, Today.&trade;</div></div>
-  <div class="r-nav"><a class="on" href="#">Home</a><a href="#rsky">Weather Center</a><a href="#history">History</a><a href="#friends" data-for="friends">Members Only</a><a href="#concepts" data-for="concepts">Concepts</a></div>
+  <div class="r-nav"><a class="on" href="#">Home</a><a href="#rsky">Weather Center</a><a href="#history">History</a><a href="#friends" data-for="friends">Members Only</a><a href="#projects" data-for="projects">Projects</a></div>
   <div class="r-crumb">You are here: <a href="#">Home</a> &gt; Welcome</div>
   <div class="r-body">
    <div class="r-side">
@@ -355,25 +355,23 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
  <div class="pg" id="history"><h2>This day in history</h2><ol id="otd"><li><small>Loading…</small></li></ol></div>
 </section>
 <section id="friends" hidden><form id="fform"><h2>Friends only</h2><p>Ask Jacob for the password.</p><input type="text" name="user" autocomplete="username" value="friend" hidden><div><input type="password" name="pw" autocomplete="current-password" aria-label="Friends password" placeholder="Password" required><button>Unlock</button></div><small id="ferr" role="status"></small></form><div id="fbox" class="pages"></div></section>
-<section id="concepts" hidden><h2>Concepts</h2></section>
-<footer><span>© 2026 Jacob Painter</span><nav><a href="#now">Now</a><a href="#history">History</a><a href="#friends" id="frlink" hidden>Friends</a><a href="#concepts" id="cclink" hidden>Concepts</a></nav></footer>
+<footer><span>© 2026 Jacob Painter</span><nav><a href="#now">Now</a><a href="#history">History</a><a href="#friends" id="frlink" hidden>Friends</a><a href="#projects" data-for="projects">Projects</a></nav></footer>
 <script>
 (()=>{
-const jump=()=>{const h=location.hash;if(/^#(now|history|concepts|friends)$/.test(h)){const x=document.querySelector(h);if(!x.hidden)x.scrollIntoView()}};
+const jump=()=>{const h=location.hash;if(/^#(now|history|friends)$/.test(h)){const x=document.querySelector(h);if(!x.hidden)x.scrollIntoView()}};
 addEventListener('load',()=>setTimeout(jump,300));try{localStorage.removeItem('music')}catch(e){}
-// Concepts: a small blog for friends. Pictures are encrypted too and only fetched when a post is opened
-const drawConcepts=P=>{const box=document.getElementById('concepts'),el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};if(!P.length)return;
- P.forEach((p,i)=>{const d=el('details'),s=el('summary');
-  s.append(el('small',p.kind+', '+new Date(p.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})),el('h3',p.title));d.append(s);
+// Active Projects and Concepts: small blogs for friends, drawn into the Friends page. Pictures are encrypted too and only fetched when a post is opened
+const drawPosts=P=>{const el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};
+ for(const id of ['active','concepts']){const Q=P.filter(p=>(p.section||'concepts')===id),box=document.getElementById(id);if(Q.length)box.replaceChildren();Q.forEach((p,i)=>{const d=el('details'),s=el('summary');
+  s.append(el('small',p.kind+', '+new Date(p.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})),el('h4',p.title));d.append(s);
   p.text.split(/\n{2,}/).filter(x=>x.trim()).forEach(x=>d.append(el('p',x)));
   const figs=p.media.map(()=>{const g=el('figure');d.append(g);return g});let got;
   d.ontoggle=()=>{if(!d.open||got)return;got=true;p.media.forEach(async(f,j)=>{const g=figs[j];g.textContent='Loading…';try{
     const r=await fetch('/locked/'+f.f);if(!r.ok)throw 0;const k=await crypto.subtle.importKey('raw',un(f.k),'AES-GCM',false,['decrypt']);
     const u=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:un(f.iv)},k,await r.arrayBuffer())],{type:f.t})),v=f.t.startsWith('video'),m=el(v?'video':'img');
     if(v)m.controls=m.playsInline=true;else m.alt=p.title+', picture '+(j+1);m.src=u;g.replaceChildren(m)}catch(e){g.textContent="Can't load this one right now."}})};
-  d.open=!i;box.append(d)});
- document.getElementById('rnews').prepend(...P.slice(0,3).map(p=>{const l=el('li'),a=el('a',p.title);a.href='#concepts';l.append(el('b',new Date(p.date).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})),' New concept: ',a);return l}));
- box.hidden=false;document.getElementById('cclink').hidden=false};
+  d.open=!i;box.append(d)})}
+ document.getElementById('rnews').prepend(...P.slice(0,3).map(p=>{const l=el('li'),a=el('a',p.title);a.href='#projects';l.append(el('b',new Date(p.date).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})),p.section==='active'?' New project: ':' New concept: ',a);return l}))};
 // Friends: everything in friends.json is encrypted; the password unlocks the key that opens it
 const fr=document.getElementById('friends'),fm=document.getElementById('fform'),fe=document.getElementById('ferr'),un=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 fetch('/friends.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(F=>{
@@ -386,7 +384,7 @@ fetch('/friends.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.jso
    page=await open(F);
   }catch(x){fe.textContent="That's not it. Ask Jacob.";b.disabled=false;fm.pw.select();return}
   fm.reset();const box=document.getElementById('fbox');box.innerHTML=page.html;const sc=document.createElement('script');sc.textContent=page.js;box.append(sc);fm.hidden=true;
-  fetch('/concepts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(open).then(drawConcepts).catch(()=>{})};
+  fetch('/concepts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(open).then(drawPosts).catch(()=>{})};
 }).catch(()=>{});
 document.getElementById('nowdate').textContent='Updated December 2026';
 const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0'),o=document.getElementById('otd');
@@ -594,8 +592,8 @@ window.drawWx=(g,W,H,night,now,sp,salt)=>{const w=window.wx;if(!w)return;const d
 const root=document.documentElement,sky=document.getElementById('sky'),home=sky.parentElement,rsky=document.getElementById('rsky');
 document.getElementById('rdate').textContent=new Date().toLocaleDateString('en-US');
 const ri=document.getElementById('rinfo'),si=document.getElementById('skyinfo');setInterval(()=>{if(root.classList.contains('retro'))ri.textContent=si.textContent},1000);
-const pgs=document.querySelector('.pages'),secs=['friends','concepts'].map(i=>document.getElementById(i)),nowBox=document.getElementById('now');
-window.place=on=>{if(on){document.getElementById('rnow').append(nowBox);document.getElementById('rslot').append(pgs,...secs)}else{pgs.prepend(nowBox);document.querySelector('body>footer').before(pgs,...secs)}};
+const pgs=document.querySelector('.pages'),frs=document.getElementById('friends'),nowBox=document.getElementById('now');
+window.place=on=>{if(on){document.getElementById('rnow').append(nowBox);document.getElementById('rslot').append(pgs,frs)}else{pgs.prepend(nowBox);document.querySelector('body>footer').before(pgs,frs)}};
 window.setRetro=on=>{place(on);root.classList.toggle('retro',on);document.getElementById('retro').hidden=!on;(on?rsky:home).append(sky);try{localStorage.retro=on?'1':''}catch(e){}if(on)scrollTo(0,0)};
 document.getElementById('retroBtn').onclick=()=>setRetro(true);
 document.querySelectorAll('[data-modern]').forEach(a=>a.onclick=e=>{e.preventDefault();setRetro(false)});
