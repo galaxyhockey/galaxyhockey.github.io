@@ -360,9 +360,9 @@ footer nav a{color:var(--mute);margin-left:18px;text-decoration:none}footer nav 
 (()=>{
 const jump=()=>{const h=location.hash;if(/^#(now|history|friends)$/.test(h)){const x=document.querySelector(h);if(!x.hidden)x.scrollIntoView()}};
 addEventListener('load',()=>setTimeout(jump,300));try{localStorage.removeItem('music')}catch(e){}
-// Active Projects and Concepts: small blogs for friends, drawn into the Friends page. Pictures are encrypted too and only fetched when a post is opened
+// Projects + More: each .posts box in the Friends page is a small blog. Pictures are encrypted too and only fetched when a post is opened
 const drawPosts=P=>{const el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};
- for(const id of ['active','concepts']){const Q=P.filter(p=>(p.section||'concepts')===id),box=document.getElementById(id);if(Q.length)box.replaceChildren();Q.forEach((p,i)=>{const d=el('details'),s=el('summary');
+ for(const box of document.querySelectorAll('#projects .posts')){const Q=P.filter(p=>(p.section||'concepts')===box.id);if(Q.length)box.replaceChildren();Q.forEach((p,i)=>{const d=el('details'),s=el('summary');
   s.append(el('small',p.kind+', '+new Date(p.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})),el('h4',p.title));d.append(s);
   p.text.split(/\n{2,}/).filter(x=>x.trim()).forEach(x=>d.append(el('p',x)));
   const figs=p.media.map(()=>{const g=el('figure');d.append(g);return g});let got;
@@ -371,7 +371,7 @@ const drawPosts=P=>{const el=(t,x)=>{const n=document.createElement(t);if(x!=nul
     const u=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:un(f.iv)},k,await r.arrayBuffer())],{type:f.t})),v=f.t.startsWith('video'),m=el(v?'video':'img');
     if(v)m.controls=m.playsInline=true;else m.alt=p.title+', picture '+(j+1);m.src=u;g.replaceChildren(m)}catch(e){g.textContent="Can't load this one right now."}})};
   d.open=!i;box.append(d)})}
- document.getElementById('rnews').prepend(...P.slice(0,3).map(p=>{const l=el('li'),a=el('a',p.title);a.href='#projects';l.append(el('b',new Date(p.date).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})),p.section==='active'?' New project: ':' New concept: ',a);return l}))};
+ document.getElementById('rnews').prepend(...P.slice(0,3).map(p=>{const l=el('li'),a=el('a',p.title);a.href='#projects';l.append(el('b',new Date(p.date).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})),' New in '+document.getElementById(p.section||'concepts').previousElementSibling.textContent+': ',a);return l}))};
 // Friends: everything in friends.json is encrypted; the password unlocks the key that opens it
 const fr=document.getElementById('friends'),fm=document.getElementById('fform'),fe=document.getElementById('ferr'),un=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 fetch('/friends.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(F=>{
